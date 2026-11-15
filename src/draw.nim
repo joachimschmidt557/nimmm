@@ -15,14 +15,14 @@ proc sizeToString(size: BiggestInt): string =
     m = k * 1024
     g = m * 1024
     t = g * 1024
-  if size < k:
+  if size < 1000:
     result = fmt"{siz:7}" & "B"
-  elif size < m:
-    result = fmt"{siz/k:7}" & "K"
-  elif size < g:
-    result = fmt"{siz/m:7}" & "M"
-  elif size < t:
-    result = fmt"{siz/g:7}" & "G"
+  elif size < 1000 * k:
+    result = fmt"{siz/k:7.3f}" & "K"
+  elif size < 1000 * m:
+    result = fmt"{siz/m:7.3f}" & "M"
+  elif size < 1000 * g:
+    result = fmt"{siz/g:7.3f}" & "G"
   else:
     result = fmt"{siz/t:7}" & "T"
 
